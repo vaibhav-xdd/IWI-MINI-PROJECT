@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vaibhav Sharma • BCA Student</title>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  
+  <style>
+    :root {
+      --bg: #000000;
+      --text: #ffffff;
+      --primary: #6366f1;
+      --accent: #c084fc;
+      --glow-color: #6366f1;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Intro Overlay */
+    .intro-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      animation: overlayFadeOut 1.2s ease forwards 4.5s;
+    }
+
+    @keyframes overlayFadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    .intro-line {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(100px);
+      text-align: center;
+      background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 40px var(--glow-color);
+    }
+
+    .intro-line:nth-child(2) { animation: revealLine 1.2s ease forwards 0.5s; }
+    .intro-line:nth-child(3) { animation: revealLine 1.2s ease forwards 1.8s; }
+    .intro-line:nth-child(4) { animation: revealLine 1.2s ease forwards 3.1s; }
+
+    @keyframes revealLine {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        text-shadow: 0 0 80px var(--glow-color), 0 0 120px var(--glow-color);
+      }
+    }
+
+    /* Matrix Rain */
+    #matrix-canvas {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    /* Main Content */
+    .main-content {
+      opacity: 0;
+      animation: showMain 1.5s ease forwards 5s;
+    }
+
+    @keyframes showMain {
+      to { opacity: 1; }
+    }
+
+    .bg-layers {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+    }
+
+    .layer {
+      position: absolute;
+      width: 120%; height: 120%;
+      background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+      opacity: 0.08;
+      border-radius: 50%;
+      animation: float 25s infinite linear;
+    }
+
+    .layer:nth-child(1) { top: -20%; left: -20%; animation-duration: 30s; }
+    .layer:nth-child(2) { bottom: -30%; right: -10%; animation-duration: 35s; animation-direction: reverse; }
+    .layer:nth-child(3) { top: 20%; right: -30%; animation-duration: 28s; }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(80px, 80px) rotate(360deg); }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .profile-circle {
+      width: 300px; height: 300px; border-radius: 50%; overflow: hidden;
+      margin: 0 auto 2rem; border: 5px solid var(--primary);
+      box-shadow: 0 0 60px rgba(99,102,241,0.5);
+      transition: all 0.8s;
+    }
+
+    .profile-circle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 100px rgba(99,102,241,0.8);
+    }
+
+    .profile-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    h1 {
+      font-size: clamp(4rem, 10vw, 6rem);
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 1.6rem;
+      color: #a5b4fc;
+      margin: 2rem 0;
+    }
+
+    .cta-btn {
+      padding: 1.2rem 3rem;
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 0 40px rgba(99,102,241,0.5);
+      transition: all 0.4s;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 80px rgba(99,102,241,0.8);
+    }
+
+    section {
+      padding: 10rem 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 3.5rem;
+      text-align: center;
+      margin-bottom: 5rem;
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Professional About Section */
+    #about {
+      background: rgba(15, 20, 35, 0.7);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 7rem 8rem;
+      text-align: left;
+      box-shadow: 0 0 80px rgba(99,102,241,0.3);
+      max-width: 1100px;
+      margin: 8rem auto;
+    }
+
+    #about .about-content {
+      font-size: 1.35rem;
+      line-height: 2;
+      color: #e0e7ff;
+    }
+
+    #about .about-content p {
+      margin-bottom: 2rem;
+    }
+
+    #about .highlight {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    #about .quote {
+      font-style: italic;
+      color: #a5b4fc;
+      font-size: 1.4rem;
+      margin-top: 3rem;
+      text-align: center;
+      padding: 2rem;
+      border-left: 4px solid var(--primary);
+      background: rgba(99,102,241,0.1);
+      border-radius: 8px;
+    }
+
+    /* Certifications Section - Side by Side */
+    #certifications {
+      padding: 8rem 5%;
+      text-align: center;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+      gap: 4rem;
+      justify-items: center;
+      margin-top: 3rem;
+    }
+
+    .cert-card {
+      width: 100%;
+      max-width: 550px;
+      background: rgba(20, 30, 50, 0.6);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 0 40px rgba(99,102,241,0.2);
+      transition: all 0.6s;
+    }
+
+    .cert-card:hover {
+      transform: translateY(-20px);
+      box-shadow: 0 0 80px rgba(99,102,241,0.5);
+    }
+
+    .cert-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 30px rgba(99,102,241,0.3);
+    }
+
+    .cert-title {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .cert-desc {
+      color: #cbd5e1;
+      font-size: 1.2rem;
+    }
+
+    /* Social / Connect Section */
+    #connect {
+      padding: 8rem 5%;
+      text-align: center;
+    }
+
+    .social-grid {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      margin-top: 3rem;
+    }
+
+    .social-card {
+      width: 180px;
+      padding: 2rem;
+      background: rgba(20, 30, 50, 0.6);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      transition: all 0.6s;
+      box-shadow: 0 0 40px rgba(99,102,241,0.2);
+    }
+
+    .social-card:hover {
+      transform: translateY(-20px);
+      box-shadow: 0 0 80px rgba(99,102,241,0.5);
+    }
+
+    .social-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      transition: all 0.4s;
+    }
+
+    .social-card:hover .social-icon {
+      transform: scale(1.2);
+    }
+
+    .social-label {
+      font-size: 1.4rem;
+      color: var(--text-secondary);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 3rem;
+    }
+
+    .project-card {
+      background: rgba(20, 30, 50, 0.6);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 0 40px rgba(99,102,241,0.2);
+      transition: all 0.6s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-20px);
+      box-shadow: 0 0 80px rgba(99,102,241,0.5);
+    }
+
+    .project-title {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .project-demo {
+      background: rgba(0,0,0,0.4);
+      padding: 2rem;
+      border-radius: 16px;
+    }
+
+    input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 1rem;
+      margin: 1rem 0;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 12px;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .calc-btn, .bmi-btn {
+      padding: 1.2rem;
+      background: rgba(99,102,241,0.2);
+      border: 1px solid rgba(99,102,241,0.4);
+      border-radius: 12px;
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .calc-btn:hover, .bmi-btn:hover {
+      background: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .operator {
+      background: rgba(192,132,252,0.2);
+      border-color: rgba(192,132,252,0.4);
+    }
+
+    .operator:hover {
+      background: var(--accent);
+    }
+
+    .equal {
+      grid-column: span 2;
+      background: var(--primary);
+    }
+
+    .result-box {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: rgba(0,0,0,0.4);
+      border-radius: 12px;
+      font-size: 1.4rem;
+      min-height: 60px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 4rem;
+      color: #a5b4fc;
+    }
+
+    /* Responsive for smaller screens */
+    @media (max-width: 768px) {
+      .cert-grid {
+        grid-template-columns: 1fr;
+      }
+      .cert-card {
+        width: 100%;
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Intro -->
+  <div class="intro-overlay">
+    <canvas id="matrix-canvas"></canvas>
+    <div class="intro-line">VAIBHAV SHARMA</div>
+    <div class="intro-line">BCA STUDENT</div>
+    <div class="intro-line">2025</div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <div class="bg-layers">
+      <div class="layer"></div>
+      <div class="layer"></div>
+      <div class="layer"></div>
+    </div>
+
+    <header>
+      <div class="logo">VAIBHAV SHARMA</div>
+    </header>
+
+    <section id="home" class="hero">
+      <div>
+        <div class="profile-circle">
+          <img src="Image.jpeg" alt="Vaibhav Sharma">
+        </div>
+        <h1>Vaibhav Sharma</h1>
+        <div class="tagline">
+          1st Year BCA Student • Rungta International Skills University 2025<br>
+          (In Association with Google)
+        </div>
+        <button class="cta-btn" onclick="window.scrollTo({top: document.getElementById('projects').offsetTop, behavior: 'smooth'})">
+          Explore My Work
+        </button>
+      </div>
+    </section>
+
+    <!-- Professional About Section -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <p>
+          I am <span class="highlight">Vaibhav Sharma</span>, a dedicated first-year Bachelor of Computer Applications (BCA) student with a strong passion for technology and software development.
+        </p>
+        <p>
+          Currently pursuing my degree at <strong>Rungta International Skills University</strong> in association with Google, I am building a solid foundation in computer science while actively applying concepts through hands-on projects.
+        </p>
+        <p>
+          My academic journey has equipped me with proficiency in core programming languages and web technologies. I enjoy transforming theoretical knowledge into practical solutions, focusing on clean, efficient, and user-friendly applications.
+        </p>
+        <p>
+          <strong>Technical Skills:</strong> <span class="highlight">Python, C Programming, HTML5, CSS3, JavaScript</span>
+        </p>
+        <p>
+          Aspiring to become a skilled full-stack developer, I am committed to continuous learning and contributing meaningful digital experiences.
+        </p>
+        <div class="quote">
+          "Turning ideas into reality, one line of code at a time."
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section - Side by Side -->
+    <section id="certifications">
+      <h2>Certifications</h2>
+      <p style="font-size:1.3rem;color:#cbd5e1;margin-bottom:4rem;max-width:800px;margin-left:auto;margin-right:auto;">
+        Proud to have completed these professional certification courses.
+      </p>
+      <div class="cert-grid">
+        <!-- Web Tech Certificate -->
+        <div class="cert-card">
+          <img src="WEB TECH CERTIFICATION.png" alt="Web Technologies Certificate">
+          <div class="cert-title">HTML, CSS, and Javascript for Web Developers</div>
+          <div class="cert-desc"></div>
+        </div>
+
+        <!-- C Programming Certificate -->
+        <div class="cert-card">
+          <img src="C PROGRAMMING.png" alt="C Programming Certificate">
+          <div class="cert-title">Programming using C Language</div>
+          <div class="cert-desc"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect Section -->
+    <section id="connect">
+      <h2>Connect With Me</h2>
+      <p style="font-size:1.3rem;color:#cbd5e1;margin-bottom:4rem;max-width:800px;margin-left:auto;margin-right:auto;">
+        Feel free to explore my code, professional journey, and creative side on these platforms.
+      </p>
+      <div class="social-grid">
+        <a href="https://github.com/vaibhav-xdd" target="_blank" class="social-card">
+          <i class="fab fa-github social-icon" style="color:#ffffff;"></i>
+          <div class="social-label">GitHub</div>
+        </a>
+        <a href="https://www.linkedin.com/in/vaibhav-sharma-0b3215384?originalSubdomain=in" target="_blank" class="social-card">
+          <i class="fab fa-linkedin social-icon" style="color:#0a66c2;"></i>
+          <div class="social-label">LinkedIn</div>
+        </a>
+        <a href="https://instagram.com/_vaibhav.fr_" target="_blank" class="social-card">
+          <i class="fab fa-instagram social-icon" style="color:#e4405f;"></i>
+          <div class="social-label">Instagram</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="project-grid">
+
+        <!-- BMI Calculator -->
+        <div class="project-card">
+          <div class="project-demo">
+            <div class="project-title">BMI Calculator</div>
+            <input type="number" id="bmi-height" placeholder="Height (cm)">
+            <input type="number" id="bmi-weight" placeholder="Weight (kg)">
+            <button class="bmi-btn" onclick="calculateBMI()">Calculate BMI</button>
+            <div id="bmi-result" class="result-box"></div>
+          </div>
+        </div>
+
+        <!-- Calculator -->
+        <div class="project-card">
+          <div class="project-demo">
+            <div class="project-title">Modern Calculator</div>
+            <input type="text" id="calc-display" class="display" readonly value="0">
+            <div class="btn-grid">
+              <button class="calc-btn" onclick="clearCalc()">C</button>
+              <button class="calc-btn" onclick="deleteLastCalc()">DEL</button>
+              <button class="calc-btn operator" onclick="appendCalc('/')">/</button>
+              <button class="calc-btn operator" onclick="appendCalc('*')">×</button>
+              <button class="calc-btn" onclick="appendCalc('7')">7</button>
+              <button class="calc-btn" onclick="appendCalc('8')">8</button>
+              <button class="calc-btn" onclick="appendCalc('9')">9</button>
+              <button class="calc-btn operator" onclick="appendCalc('-')">-</button>
+              <button class="calc-btn" onclick="appendCalc('4')">4</button>
+              <button class="calc-btn" onclick="appendCalc('5')">5</button>
+              <button class="calc-btn" onclick="appendCalc('6')">6</button>
+              <button class="calc-btn operator" onclick="appendCalc('+')">+</button>
+              <button class="calc-btn" onclick="appendCalc('1')">1</button>
+              <button class="calc-btn" onclick="appendCalc('2')">2</button>
+              <button class="calc-btn" onclick="appendCalc('3')">3</button>
+              <button class="calc-btn equal" onclick="calculateCalc()">=</button>
+              <button class="calc-btn" onclick="appendCalc('0')">0</button>
+              <button class="calc-btn" onclick="appendCalc('.')">.</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2025 Vaibhav Sharma • Made with Passion & Code</p>
+    </footer>
+
+  </div>
+
+<script>
+// Matrix Rain
+const canvas = document.getElementById('matrix-canvas');
+const ctx = canvas.getContext('2d');
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+const matrix = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%#$@!~";
+const matrixArray = matrix.split("");
+
+let fontSize = 14;
+let columns = canvas.width / fontSize;
+let drops = Array(Math.floor(columns)).fill(1);
+
+function drawMatrix() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.04)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = '#6366f1';
+  ctx.font = fontSize + 'px monospace';
+
+  for (let i = 0; i < drops.length; i++) {
+    const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+    drops[i]++;
+  }
+}
+
+let matrixInterval = setInterval(drawMatrix, 35);
+
+setTimeout(() => {
+  clearInterval(matrixInterval);
+  canvas.style.opacity = '0';
+  canvas.style.transition = 'opacity 1s';
+}, 4800);
+
+// BMI Calculator
+function calculateBMI() {
+  const height = parseFloat(document.getElementById('bmi-height').value) / 100;
+  const weight = parseFloat(document.getElementById('bmi-weight').value);
+  const result = document.getElementById('bmi-result');
+
+  if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+    result.innerHTML = '<p style="color:#ef4444;">Please enter valid values!</p>';
+    return;
+  }
+
+  const bmi = (weight / (height * height)).toFixed(1);
+  let category = '';
+  let color = '';
+
+  if (bmi < 18.5) { category = 'Underweight'; color = '#f59e0b'; }
+  else if (bmi < 25) { category = 'Normal Weight'; color = '#10b981'; }
+  else if (bmi < 30) { category = 'Overweight'; color = '#f59e0b'; }
+  else { category = 'Obese'; color = '#ef4444'; }
+
+  result.innerHTML = `<p style="color:${color};font-size:2rem;">BMI: ${bmi}<br><strong>${category}</strong></p>`;
+}
+
+// Calculator
+const calcDisplay = document.getElementById('calc-display');
+
+function appendCalc(value) {
+  if (calcDisplay.value === '0' && value !== '.') {
+    calcDisplay.value = value;
+  } else {
+    calcDisplay.value += value;
+  }
+}
+
+function clearCalc() {
+  calcDisplay.value = '0';
+}
+
+function deleteLastCalc() {
+  calcDisplay.value = calcDisplay.value.slice(0, -1) || '0';
+}
+
+function calculateCalc() {
+  try {
+    calcDisplay.value = eval(calcDisplay.value.replace('×', '*')) || '0';
+  } catch (e) {
+    calcDisplay.value = 'Error';
+    setTimeout(clearCalc, 1500);
+  }
+}
+</script>
+</body>
+</html>
